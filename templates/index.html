@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Banco sicredi</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            display: flex;
+            justify-content: center;
+            margin-top: 50px;
+        }
+
+        .container {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            width: 350px;
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+            box-sizing: border-box;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background-color: #00b029;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #00b029;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>simulador de investimentos</h1>
+
+        <form method="POST">
+            <label>Capital Inicial (R$)</label>
+            <input type="number" step="0.01" name="principal" required>
+
+            <label>Taxa de Juros (%)</label>
+            <input type="number" step="0.01" name="taxa" required>
+
+            <label>Tempo (meses)</label>
+            <input type="number" name="tempo" required>
+
+            <button type="submit">Calcular</button>
+        </form>
+        {% if montante is not none %}
+            <h2>Valor Futuro: R$ {{ "{:,.2f}".format(montante) }}</h2>
+        {% endif %}
+    </div>
+</body>
+</html>
